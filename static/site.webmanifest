@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "CalculatorX",
+  "short_name": "CalculatorX",
+  "description": "Futuristic multi-mode calculator — standard, scientific, algebra, geometry, BMI, date, time, finance & more.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050a12",
+  "theme_color": "#10b981",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

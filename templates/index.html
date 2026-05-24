@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="CalculatorX — Professional multi-mode calculator. Standard, scientific, algebra, geometry, BMI, date, time, finance & more." />
+  <meta name="theme-color" content="#10b981" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CalculatorX" />
+  <meta name="application-name" content="CalculatorX" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CalculatorX — Futuristic Multi Calculator" />
+  <meta property="og:description" content="10+ calculator modes: scientific, algebra, geometry, BMI, date, time, finance & more." />
+  <meta property="og:image" content="{{ url_for('static', filename='favicon.svg', _external=True) }}" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="CalculatorX" />
+  <title>CalculatorX — Multi-Mode Calculator</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}" />
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='favicon.svg') }}" />
+  <link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/splash.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}" media="(max-width: 768px)" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/desktop.css') }}" media="(min-width: 769px)" />
+</head>
+<body>
+  <!-- App launch splash (every reload / open) -->
+  <div id="cx-splash" role="dialog" aria-label="Loading CalculatorX" aria-live="polite">
+    <div class="splash-grid" aria-hidden="true"></div>
+    <div class="splash-glow" aria-hidden="true"></div>
+    <div class="splash-ring" aria-hidden="true"></div>
+    <div class="splash-ring splash-ring--2" aria-hidden="true"></div>
+    <div class="splash-content">
+      <div class="splash-logo-wrap">
+        <img class="splash-logo" src="{{ url_for('static', filename='favicon.svg') }}" alt="" width="80" height="80" />
+      </div>
+      <h1 class="splash-title">Calculator<span>X</span></h1>
+      <p class="splash-tagline">Quantum Math Engine</p>
+      <div class="splash-loader" aria-hidden="true">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+    <span class="splash-version">v1.0 · PRODUCTION READY</span>
+  </div>
+
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="{{ url_for('static', filename='favicon.svg') }}" alt="CalculatorX" width="40" height="40" />
+        <div>
+          <h1>Calculator<span>X</span></h1>
+          <span class="brand-tag">Smart Multi Calculator</span>
+        </div>
+      </div>
+      <span class="mode-badge" id="modeLabel">STANDARD</span>
+    </header>
+
+    <nav class="mode-nav" id="modeNav" role="tablist">
+      <button class="mode-btn active" data-mode="standard" role="tab">Standard</button>
+      <button class="mode-btn" data-mode="scientific" role="tab">Scientific</button>
+      <button class="mode-btn" data-mode="algebra" role="tab">Algebra</button>
+      <button class="mode-btn" data-mode="geometry" role="tab">Geometry</button>
+      <button class="mode-btn" data-mode="converter" role="tab">Units</button>
+      <button class="mode-btn" data-mode="bmi" role="tab">BMI</button>
+      <button class="mode-btn" data-mode="date" role="tab">Date</button>
+      <button class="mode-btn" data-mode="time" role="tab">Time</button>
+      <button class="mode-btn" data-mode="percentage" role="tab">Percent</button>
+      <button class="mode-btn" data-mode="finance" role="tab">Finance</button>
+    </nav>
+
+    <div class="workspace">
+      <button type="button" class="history-toggle" id="historyToggle" aria-expanded="false">
+        <span>📋</span> Calculation History
+      </button>
+      <aside class="history-panel" id="historyPanel">
+        <div class="panel-head">
+          <span>History</span>
+          <button class="icon-btn" id="clearHistory" title="Clear">✕</button>
+        </div>
+        <ul class="history-list" id="historyList"></ul>
+      </aside>
+
+      <section class="calc-panel">
+        <div class="display" id="calcDisplay">
+          <div class="display-top">
+            <span class="mem-tag" id="memoryIndicator" hidden>M</span>
+          </div>
+          <div class="expr-line" id="expression"></div>
+          <div class="result-line" id="result">0</div>
+        </div>
+
+        <div class="panel-body">
+          <!-- Standard -->
+          <div class="mode-panel active" data-panel="standard">
+            <div class="keypad g4">
+              <button class="key fn" data-action="clear">AC</button>
+              <button class="key fn" data-action="toggle-sign">±</button>
+              <button class="key fn" data-action="percent">%</button>
+              <button class="key op" data-action="operator" data-value="/">÷</button>
+              <button class="key" data-action="digit" data-value="7">7</button>
+              <button class="key" data-action="digit" data-value="8">8</button>
+              <button class="key" data-action="digit" data-value="9">9</button>
+              <button class="key op" data-action="operator" data-value="*">×</button>
+              <button class="key" data-action="digit" data-value="4">4</button>
+              <button class="key" data-action="digit" data-value="5">5</button>
+              <button class="key" data-action="digit" data-value="6">6</button>
+              <button class="key op" data-action="operator" data-value="-">−</button>
+              <button class="key" data-action="digit" data-value="1">1</button>
+              <button class="key" data-action="digit" data-value="2">2</button>
+              <button class="key" data-action="digit" data-value="3">3</button>
+              <button class="key op" data-action="operator" data-value="+">+</button>
+              <button class="key wide" data-action="digit" data-value="0">0</button>
+              <button class="key" data-action="decimal">.</button>
+              <button class="key eq" data-action="equals">=</button>
+            </div>
+          </div>
+
+          <!-- Scientific -->
+          <div class="mode-panel" data-panel="scientific">
+            <div class="keypad g5 sci-pad">
+              <button class="key sci" data-action="function" data-value="sin">sin</button>
+              <button class="key sci" data-action="function" data-value="cos">cos</button>
+              <button class="key sci" data-action="function" data-value="tan">tan</button>
+              <button class="key sci" data-action="function" data-value="asin">asin</button>
+              <button class="key sci" data-action="function" data-value="acos">acos</button>
+              <button class="key sci" data-action="function" data-value="log">log</button>
+              <button class="key sci" data-action="function" data-value="ln">ln</button>
+              <button class="key sci" data-action="function" data-value="sqrt">√</button>
+              <button class="key sci" data-action="insert" data-value="pi">π</button>
+              <button class="key sci" data-action="insert" data-value="e">e</button>
+              <button class="key sci" data-action="function" data-value="factorial">n!</button>
+              <button class="key fn" data-action="clear">AC</button>
+              <button class="key fn" data-action="backspace">⌫</button>
+              <button class="key fn" data-action="paren" data-value="(">(</button>
+              <button class="key fn" data-action="paren" data-value=")">)</button>
+              <button class="key op" data-action="operator" data-value="/">÷</button>
+              <button class="key" data-action="digit" data-value="7">7</button>
+              <button class="key" data-action="digit" data-value="8">8</button>
+              <button class="key" data-action="digit" data-value="9">9</button>
+              <button class="key op" data-action="operator" data-value="*">×</button>
+              <button class="key" data-action="digit" data-value="4">4</button>
+              <button class="key" data-action="digit" data-value="5">5</button>
+              <button class="key" data-action="digit" data-value="6">6</button>
+              <button class="key op" data-action="operator" data-value="-">−</button>
+              <button class="key" data-action="digit" data-value="1">1</button>
+              <button class="key" data-action="digit" data-value="2">2</button>
+              <button class="key" data-action="digit" data-value="3">3</button>
+              <button class="key op" data-action="operator" data-value="+">+</button>
+              <button class="key wide2" data-action="digit" data-value="0">0</button>
+              <button class="key" data-action="decimal">.</button>
+              <button class="key eq" data-action="equals">=</button>
+            </div>
+          </div>
+
+          <!-- Algebra -->
+          <div class="mode-panel" data-panel="algebra">
+            <div class="tool-form">
+              <label class="field-label">Algebra Solver</label>
+              <select id="algebraKind" class="field-input">
+                <option value="quadratic">Quadratic (ax² + bx + c = 0)</option>
+                <option value="linear">Linear System (2 equations)</option>
+                <option value="slope">Slope & Distance</option>
+              </select>
+              <div id="algebraFields"></div>
+              <button class="action-btn" id="algebraBtn">Solve</button>
+              <div class="output-box" id="algebraOutput">Enter values and solve</div>
+            </div>
+          </div>
+
+          <!-- Geometry -->
+          <div class="mode-panel" data-panel="geometry">
+            <div class="tool-form">
+              <label class="field-label">Geometry Calculator</label>
+              <select id="geometryShape" class="field-input">
+                <option value="circle">Circle</option>
+                <option value="rectangle">Rectangle</option>
+                <option value="triangle">Triangle</option>
+                <option value="sphere">Sphere</option>
+                <option value="cylinder">Cylinder</option>
+                <option value="pythagoras">Pythagorean Theorem</option>
+              </select>
+              <div id="geometryFields"></div>
+              <button class="action-btn" id="geometryBtn">Calculate</button>
+              <div class="output-box" id="geometryOutput">Select shape and enter dimensions</div>
+            </div>
+          </div>
+
+          <!-- Unit Converter -->
+          <div class="mode-panel" data-panel="converter">
+            <div class="tool-form compact">
+              <div class="field-row">
+                <label>Value</label>
+                <input type="number" id="convertValue" class="field-input" placeholder="0" />
+              </div>
+              <div class="field-row">
+                <label>From</label>
+                <select id="convertFrom" class="field-input"></select>
+              </div>
+              <button class="icon-btn swap-btn" id="swapUnits" title="Swap">⇅</button>
+              <div class="field-row">
+                <label>To</label>
+                <select id="convertTo" class="field-input"></select>
+              </div>
+              <button class="action-btn" id="convertBtn">Convert</button>
+              <div class="output-box highlight" id="convertResult">—</div>
+            </div>
+          </div>
+
+          <!-- BMI -->
+          <div class="mode-panel" data-panel="bmi">
+            <div class="tool-form compact">
+              <div class="field-row">
+                <label>Unit System</label>
+                <select id="bmiUnit" class="field-input">
+                  <option value="metric">Metric (kg, cm)</option>
+                  <option value="imperial">Imperial (lbs, inches)</option>
+                </select>
+              </div>
+              <div class="field-row"><label>Weight</label><input type="number" id="bmiWeight" class="field-input" placeholder="70" /></div>
+              <div class="field-row"><label>Height</label><input type="number" id="bmiHeight" class="field-input" placeholder="175" /></div>
+              <button class="action-btn" id="bmiBtn">Calculate BMI</button>
+              <div class="output-box highlight" id="bmiOutput">—</div>
+            </div>
+          </div>
+
+          <!-- Date -->
+          <div class="mode-panel" data-panel="date">
+            <div class="tool-form compact">
+              <div class="field-row">
+                <label>Operation</label>
+                <select id="dateOp" class="field-input">
+                  <option value="diff">Days Between Dates</option>
+                  <option value="add">Add Days to Date</option>
+                </select>
+              </div>
+              <div id="dateFields"></div>
+              <button class="action-btn" id="dateBtn">Calculate</button>
+              <div class="output-box highlight" id="dateOutput">—</div>
+            </div>
+          </div>
+
+          <!-- Time -->
+          <div class="mode-panel" data-panel="time">
+            <div class="tool-form compact">
+              <div class="field-row">
+                <label>Operation</label>
+                <select id="timeOp" class="field-input">
+                  <option value="diff">Time Difference</option>
+                  <option value="add">Add Time</option>
+                </select>
+              </div>
+              <div id="timeFields"></div>
+              <button class="action-btn" id="timeBtn">Calculate</button>
+              <div class="output-box highlight" id="timeOutput">—</div>
+            </div>
+          </div>
+
+          <!-- Percentage -->
+          <div class="mode-panel" data-panel="percentage">
+            <div class="tool-form compact">
+              <div class="field-row">
+                <label>Mode</label>
+                <select id="percentMode" class="field-input">
+                  <option value="of">X% of Value</option>
+                  <option value="increase">Increase by %</option>
+                  <option value="decrease">Decrease by %</option>
+                  <option value="change">% Change (new vs old)</option>
+                </select>
+              </div>
+              <div class="field-row"><label>Value</label><input type="number" id="percentValue" class="field-input" /></div>
+              <div class="field-row"><label>Percent</label><input type="number" id="percentAmount" class="field-input" /></div>
+              <div class="field-row hidden" id="percentBaseRow"><label>Original (base)</label><input type="number" id="percentBase" class="field-input" /></div>
+              <button class="action-btn" id="percentBtn">Calculate</button>
+              <div class="output-box highlight" id="percentOutput">—</div>
+            </div>
+          </div>
+
+          <!-- Finance -->
+          <div class="mode-panel" data-panel="finance">
+            <div class="tool-form compact">
+              <div class="field-row">
+                <label>Type</label>
+                <select id="financeMode" class="field-input">
+                  <option value="simple_interest">Simple Interest</option>
+                  <option value="compound">Compound Interest</option>
+                </select>
+              </div>
+              <div class="field-row"><label>Principal</label><input type="number" id="finPrincipal" class="field-input" /></div>
+              <div class="field-row"><label>Rate (%)</label><input type="number" id="finRate" class="field-input" /></div>
+              <div class="field-row"><label>Time (years)</label><input type="number" id="finTime" class="field-input" /></div>
+              <div class="field-row hidden" id="finNRow"><label>Compounds/year</label><input type="number" id="finN" class="field-input" value="12" /></div>
+              <button class="action-btn" id="financeBtn">Calculate</button>
+              <div class="output-box highlight" id="financeOutput">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mem-row" id="memRow">
+          <button class="mem" data-action="memory" data-value="mc">MC</button>
+          <button class="mem" data-action="memory" data-value="mr">MR</button>
+          <button class="mem" data-action="memory" data-value="m-plus">M+</button>
+          <button class="mem" data-action="memory" data-value="m-minus">M−</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/splash.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
+</body>
+</html>

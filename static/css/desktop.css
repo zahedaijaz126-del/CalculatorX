@@ -1,0 +1,96 @@
+/* CalculatorX — DESKTOP / PC layout (screens 769px and wider) */
+
+:root {
+  --gap: 8px;
+  --key-h: 52px;
+  --header-h: 58px;
+  --nav-h: 46px;
+  --app-pad: 16px;
+  --display-min: 88px;
+  --result-size: 2.25rem;
+  --expr-size: 0.9rem;
+}
+
+html { font-size: 16px; }
+
+body { overflow: hidden; }
+
+.app {
+  height: 100dvh;
+  max-height: 100vh;
+  max-width: 1320px;
+  padding: var(--app-pad);
+  gap: 12px;
+  overflow: hidden;
+}
+
+.topbar { height: var(--header-h); padding: 0 4px; }
+
+.brand-logo { width: 44px; height: 44px; }
+
+.brand h1 { font-size: 1.35rem; }
+
+.mode-nav {
+  height: var(--nav-h);
+  padding: 4px 2px;
+}
+
+.mode-btn {
+  font-size: 0.78rem;
+  padding: 0.5rem 1rem;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) 1fr;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.history-toggle { display: none !important; }
+
+.history-panel {
+  display: flex !important;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+.calc-panel { min-height: 0; }
+
+.display {
+  min-height: var(--display-min);
+  padding: 1rem 1.25rem;
+}
+
+.expr-line { font-size: var(--expr-size); }
+.result-line { font-size: var(--result-size); }
+.result-line.error { font-size: 1.15rem; }
+
+.panel-body { padding: 10px; }
+
+.key {
+  font-size: 1.15rem;
+  min-height: var(--key-h);
+}
+
+.key.fn { font-size: 0.95rem; }
+.key.sci { font-size: 0.78rem; min-height: 44px; }
+.key.eq { font-size: 1.35rem; }
+
+.mem-row { padding: 10px; }
+.mem { font-size: 0.68rem; padding: 0.55rem; }
+
+.output-box { max-height: 28vh; font-size: 0.85rem; }
+
+/* Wider screens */
+@media (min-width: 1200px) {
+  :root {
+    --key-h: 56px;
+    --result-size: 2.5rem;
+  }
+
+  .app { padding: 20px 24px; }
+  .workspace { grid-template-columns: 240px 1fr; gap: 18px; }
+}
